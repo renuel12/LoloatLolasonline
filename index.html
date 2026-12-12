@@ -538,6 +538,57 @@ footer a{color:#f5d99e}
  }
 }
 
+
+/* ===== FINAL NAVIGATION REFINEMENT ===== */
+.nav-more,.more-trigger,.more-menu{display:none!important}
+.navlinks{align-items:center}
+.navlinks>button{border-radius:12px}
+.menu-toggle{
+  align-items:center;justify-content:center;
+  width:44px;height:44px;min-width:44px;padding:0;
+  border-radius:13px;font-size:22px;line-height:1;
+  box-shadow:0 7px 18px rgba(20,91,105,.18);
+}
+@media(max-width:980px){
+ .navwrap{
+   display:flex;flex-wrap:wrap;align-items:center;
+   justify-content:space-between;gap:10px;
+   padding:10px 16px;
+ }
+ .brand{order:0;min-width:0;max-width:calc(100% - 60px)}
+ .menu-toggle{
+   display:flex;order:1;margin-left:auto;flex:0 0 44px;
+ }
+ .navlinks{
+   order:2;display:none;width:100%;flex:0 0 100%;
+   flex-direction:column;align-items:stretch;gap:5px;
+   margin:5px 0 3px;padding:10px;
+   border:1px solid var(--line);border-radius:18px;
+   background:var(--card);
+   box-shadow:0 16px 36px rgba(20,60,80,.12);
+ }
+ .navlinks.open{display:flex;animation:mobileNavDrop .32s cubic-bezier(.2,.8,.2,1) both}
+ .navlinks>button{
+   display:flex;align-items:center;width:100%;min-height:46px;
+   text-align:left;padding:12px 15px;border-radius:12px;
+   background:transparent;font-size:16px;
+ }
+ .navlinks>button.active{background:var(--pale);color:var(--blue)}
+}
+@keyframes mobileNavDrop{
+ from{opacity:0;transform:translateY(-12px);clip-path:inset(0 0 100% 0)}
+ to{opacity:1;transform:translateY(0);clip-path:inset(0 0 0 0)}
+}
+@media(max-width:700px){
+ .navwrap{padding:10px 14px;gap:8px}
+ .brand{font-size:15px;gap:8px}
+ .brandmark{width:40px;height:40px;flex:0 0 40px}
+ .menu-toggle{width:42px;height:42px;min-width:42px;flex-basis:42px;font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){
+ .navlinks.open{animation:none}
+}
+
 </style>
 </head>
 <body>
@@ -548,21 +599,17 @@ footer a{color:#f5d99e}
   <a class="brand" href="#" onclick="showPage('home');return false">
    <span class="brandmark">🛡️</span><span>LOLO AT LOLA<br>ONLINE</span>
   </a>
-  <button class="menu-toggle" onclick="toggleMenu()" aria-label="Open navigation menu" aria-expanded="false">☰ <span>Menu</span></button>
+  <button class="menu-toggle" onclick="toggleMenu()" aria-label="Open navigation menu" aria-expanded="false">Menu</button>
   <nav class="navlinks" id="navlinks" aria-label="Main navigation">
    <button class="active" data-page="home" onclick="showPage('home')">Home</button>
    <button data-page="about" onclick="showPage('about')">About</button>
    <button data-page="learn" onclick="showPage('learn')">Learn Safety</button>
    <button data-page="scams" onclick="showPage('scams')">Scam Guide</button>
-   <div class="nav-more"><button type="button" class="more-trigger" onclick="toggleMore(event)" aria-expanded="false">More <span aria-hidden="true">⌄</span></button>
-    <div class="more-menu" id="moreMenu">
-     <button data-page="quiz" onclick="showPage('quiz')">🧠 Safety Quiz</button>
-     <button data-page="checklist" onclick="showPage('checklist')">✓ Safety Checklist</button>
-     <button data-page="help" onclick="showPage('help')">🆘 Help Center</button>
-     <button data-page="privacy" onclick="showPage('privacy')">🔒 Privacy Policy</button>
-     <button data-page="contact" onclick="showPage('contact')">✉ Contact</button>
-    </div>
-   </div>
+   <button data-page="quiz" onclick="showPage('quiz')"> Safety Quiz</button>
+   <button data-page="checklist" onclick="showPage('checklist')">✓ Safety Checklist</button>
+   <button data-page="help" onclick="showPage('help')"> Help Center</button>
+   <button data-page="privacy" onclick="showPage('privacy')"> Privacy Policy</button>
+   <button data-page="contact" onclick="showPage('contact')"> Contact</button>
   </nav>
  </div>
 </header>
@@ -805,8 +852,8 @@ function showPage(id){
    b.classList.toggle("active",b.dataset.page===id)
   );
   document.getElementById("navlinks")?.classList.remove("open");
-  document.getElementById("moreMenu")?.classList.remove("open");
-  document.querySelector(".more-trigger")?.setAttribute("aria-expanded","false");
+  
+  
   document.querySelector(".menu-toggle")?.setAttribute("aria-expanded","false");
   window.scrollTo({top:0,behavior:"smooth"});
   pageTransitionTimer=setTimeout(()=>{
@@ -822,19 +869,6 @@ function toggleMenu(){
  const open=nav.classList.toggle("open");
  document.querySelector(".menu-toggle")?.setAttribute("aria-expanded",String(open));
 }
-function toggleMore(event){
- event.stopPropagation();
- const menu=document.getElementById("moreMenu");
- const open=menu.classList.toggle("open");
- document.querySelector(".more-trigger")?.setAttribute("aria-expanded",String(open));
-}
-document.addEventListener("click",event=>{
- if(!event.target.closest(".nav-more")){
-  document.getElementById("moreMenu")?.classList.remove("open");
-  document.querySelector(".more-trigger")?.setAttribute("aria-expanded","false");
- }
-});
-
 // ACCESSIBILITY: adjustable font size.
 let fontSize=18;
 function changeText(amount){
@@ -982,3 +1016,17 @@ document.getElementById("feedbackForm").addEventListener("submit",function(event
 </script>
 </body>
 </html>
+
+<style>
+@media(max-width:980px){
+  .menu-toggle{
+    font-size:13px!important;
+    font-weight:800!important;
+    letter-spacing:.2px;
+    width:auto!important;
+    min-width:58px!important;
+    flex:0 0 auto!important;
+    padding:0 12px!important;
+  }
+}
+</style>
